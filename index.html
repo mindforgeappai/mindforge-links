@@ -1,313 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MindForge AI — Brain Training & Mind Games</title>
-  <meta name="description" content="Five minutes a day. Built on research, not hype. The use it or lose it antidote. Four research-backed cognitive training games.">
-
-  <!-- Open Graph (link preview on iMessage, Slack, LinkedIn, etc.) -->
-  <meta property="og:title" content="MindForge AI — Brain Training & Mind Games">
-  <meta property="og:description" content="Five minutes a day. Built on research, not hype. The use it or lose it antidote.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://mindforgeappai.github.io/mindforge-links/logo.png">
-  <meta property="og:image:width" content="874">
-  <meta property="og:image:height" content="731">
-
-  <!-- Twitter card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MindForge AI — Brain Training & Mind Games">
-  <meta name="twitter:description" content="Five minutes a day. Built on research, not hype.">
-  <meta name="twitter:image" content="https://mindforgeappai.github.io/mindforge-links/logo.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
-
-  <!-- Theme color for iOS Safari -->
-  <meta name="theme-color" content="#070b14">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MindForge AI: Brain Training &amp; Mind Games</title>
+  <meta name="description" content="Five minutes a day. Built on research, not hype. The use it or lose it antidote. Four research-backed cognitive training games." />
+  <meta property="og:title" content="MindForge AI: Brain Training &amp; Mind Games" />
+  <meta property="og:description" content="Five minutes a day. Built on research, not hype. The use it or lose it antidote." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://mindforgeappai.github.io/mindforge-links/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MindForge AI: Brain Training &amp; Mind Games" />
+  <meta name="twitter:description" content="Five minutes a day. Built on research, not hype. The use it or lose it antidote." />
+  <meta name="twitter:image" content="https://mindforgeappai.github.io/mindforge-links/og.png" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    /* Same palette as the app. Night: graphite surfaces, off-white text.
+       Day: warm paper surfaces, charcoal text. */
     :root {
-      --bg: #070b14;
-      --bg-elevated: rgba(255, 255, 255, 0.04);
-      --bg-elevated-hover: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.08);
-      --text-primary: #ffffff;
-      --text-secondary: rgba(255, 255, 255, 0.6);
-      --text-muted: rgba(255, 255, 255, 0.4);
-      --accent-teal: #3dffd2;
-      --accent-purple: #b49bff;
-      --accent-rose: #ff8a9e;
-      --accent-amber: #ffc55c;
+      --bg: #101114; --card: #191c21; --surface: #23272e;
+      --line: #363c46; --line-soft: #2a2f37;
+      --text: #f2f1ee; --text-2: #adb4bf; --text-3: #929caa;
+      --teal: #3dffd2; --purple: #b49bff; --amber: #ffc55c; --rose: #ff8a9e;
+      --spectrum: linear-gradient(100deg, #3de8ff, #b06bff, #ff5bd0, #ffc53d);
+      --tint: 14%;
     }
-
-    html, body {
-      background: var(--bg);
-      color: var(--text-primary);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      min-height: 100dvh;
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f2ed; --card: #fffdf9; --surface: #ebe8e1;
+        --line: #adb1b6; --line-soft: #d5d3cd;
+        --text: #22262d; --text-2: #494f59; --text-3: #585f6a;
+        --teal: #245c61; --purple: #604782; --amber: #72501f; --rose: #8f463d;
+        --spectrum: linear-gradient(100deg, #0e8fa8, #7a3fd0, #c4309a, #b07a10);
+        --tint: 12%;
+      }
+      .logo-night { display: none; }
     }
-
-    /* Cosmic background with subtle radial glows */
+    @media (prefers-color-scheme: dark) {
+      .logo-day { display: none; }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background:
-        radial-gradient(circle at 20% 0%, rgba(61, 255, 210, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 80% 100%, rgba(180, 155, 255, 0.06) 0%, transparent 40%),
-        radial-gradient(circle at 0% 100%, rgba(255, 138, 158, 0.04) 0%, transparent 30%),
-        var(--bg);
-      background-attachment: fixed;
+      background: var(--bg); color: var(--text);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 32px) 24px calc(env(safe-area-inset-bottom, 0px) + 48px);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .brand-mark {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 20px;
-      border-radius: 22px;
-      object-fit: cover;
-      display: block;
-      box-shadow: 0 12px 40px rgba(61, 255, 210, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 800;
-      font-size: 36px;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-      background: linear-gradient(135deg, #ffffff 0%, #e0e0ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .subtitle {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-teal);
-      opacity: 0.9;
-      margin-bottom: 18px;
-    }
-
-    .promise {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      max-width: 340px;
-      margin: 0 auto;
-    }
-
-    .promise strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .link-section {
-      margin-bottom: 28px;
-    }
-
-    .section-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      padding-left: 4px;
-    }
-
-    .link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 18px 20px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 500;
-      transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .link:hover, .link:active {
-      background: var(--bg-elevated-hover);
-      border-color: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
-    }
-
-    .link:active {
-      transform: scale(0.98);
-    }
-
-    .link-icon {
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .link-icon svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .link-icon.teal { background: rgba(61, 255, 210, 0.15); color: var(--accent-teal); }
-    .link-icon.purple { background: rgba(180, 155, 255, 0.15); color: var(--accent-purple); }
-    .link-icon.rose { background: rgba(255, 138, 158, 0.15); color: var(--accent-rose); }
-    .link-icon.amber { background: rgba(255, 197, 92, 0.15); color: var(--accent-amber); }
-
-    .link-text {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .link-title {
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-    }
-
-    .link-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .arrow {
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    footer {
-      margin-top: auto;
-      padding-top: 32px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    footer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
-
-    footer a:hover { color: var(--text-primary); }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
-    }
+    img { display: block; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); }
+    nav.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+    .nav-inner { max-width: 680px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-inner img { height: 26px; width: auto; }
+    .hero { padding: 64px 0 40px; }
+    .hero h1 { font-size: clamp(38px, 9vw, 56px); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 22px; text-wrap: balance; }
+    .spectrum { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .hero-intro { font-size: 17px; color: var(--text-2); max-width: 56ch; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 17px; }
+    .section-label { margin: 40px 0 14px; }
+    .text-link { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 3px; }
+    .text-link:hover { text-decoration-color: var(--text); }
+    .row { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 14px 18px; text-decoration: none; color: var(--text); }
+    .row:hover { background: var(--surface); }
+    .row-title { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .row-meta { font-size: 13px; color: var(--text-3); margin-top: 1px; }
+    .arrow { margin-left: auto; flex: none; width: 16px; height: 16px; stroke: var(--text-3); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) var(--tint), transparent); color: var(--accent); }
+    .icon svg { width: 22px; height: 22px; }
+    .a-teal { --accent: var(--teal); } .a-purple { --accent: var(--purple); }
+    .a-amber { --accent: var(--amber); } .a-rose { --accent: var(--rose); }
+    footer { border-top: 1px solid var(--line-soft); padding: 40px 0 56px; margin-top: 56px; }
+    footer img { height: 26px; width: auto; margin: 0 auto 14px; }
+    footer p { text-align: center; font-size: 13px; color: var(--text-3); }
+    .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .footer-links a { color: var(--text-2); font-size: 13px; font-weight: 600; padding: 12px 10px; }
+    .footer-links a:hover { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    @media (max-width: 480px) { .hero { padding-top: 44px; } .nav-inner .eyebrow { display: none; } }
+    .intro { padding: 72px 0 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .intro h1 img { width: 340px; max-width: 84vw; height: auto; }
+    .intro .sub { margin-top: 14px; }
+    .intro .promise { margin-top: 14px; font-size: 17px; color: var(--text-2); max-width: 34ch; }
+    .intro .promise strong { color: var(--text); font-weight: 600; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+    .group { display: flex; flex-direction: column; gap: 10px; }
+    .group .row { background: var(--card); border: 1px solid var(--line); border-radius: 17px; padding: 14px 16px; }
+    .group .row:hover { background: var(--surface); }
   </style>
 </head>
 <body>
-  <div class="container">
+  <main>
+    <div class="wrap">
+      <header class="intro">
+        <h1>
+          <img src="logo-night.png" alt="MindForge AI" class="logo-night" width="340" height="46" />
+          <img src="logo-day.png" alt="MindForge AI" class="logo-day" width="340" height="46" />
+        </h1>
+        <p class="eyebrow sub">Brain Training &amp; Mind Games</p>
+        <p class="promise">Five minutes a day. Built on research, not hype. <strong>The use it or lose it antidote.</strong></p>
+      </header>
 
-    <header>
-      <img class="brand-mark" src="logo.png" alt="MindForge logo — neon brain on cosmic background" width="96" height="96">
+      <nav aria-label="Links">
+        <h2 class="eyebrow section-label">Get the app</h2>
+        <div class="group">
+          <a class="row a-teal" href="https://apps.apple.com/us/app/mindforge-ai/id6761082526" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg></div>
+            <div>
+              <div class="row-title">App Store</div>
+              <div class="row-meta">iPhone &amp; iPad · Free</div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="row a-purple" href="mailto:mindforgeappai@gmail.com?subject=Android%20waitlist&amp;body=Please%20add%20me%20to%20the%20MindForge%20Android%20waitlist.">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div>
+              <div class="row-title">Android: notify me</div>
+              <div class="row-meta">Email us to join the Android waitlist</div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
 
-      <h1>MindForge</h1>
-      <div class="subtitle">AI: Brain Training &amp; Mind Games</div>
-      <p class="promise">Five minutes a day. Built on research, not hype. <strong>The use it or lose it antidote.</strong></p>
-    </header>
+        <h2 class="eyebrow section-label">Read the science</h2>
+        <div class="group">
+          <a class="row a-amber" href="https://mindforgeappai.github.io/mindforge-science/" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div>
+              <div class="row-title">Research &amp; citations</div>
+              <div class="row-meta">The studies behind each game</div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
 
-    <nav>
+        <h2 class="eyebrow section-label">Connect</h2>
+        <div class="group">
+          <a class="row a-teal" href="https://www.linkedin.com/company/mindforge-ai-os/" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></div>
+            <div>
+              <div class="row-title">LinkedIn</div>
+              <div class="row-meta">Behind the build &amp; cognitive science</div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
 
-      <div class="link-section">
-        <div class="section-label">Get the app</div>
-
-        <a class="link" href="https://apps.apple.com/us/app/mindforge-ai/id6761082526" target="_blank" rel="noopener">
-          <div class="link-icon teal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-          </div>
-          <div class="link-text">
-            <div class="link-title">App Store</div>
-            <div class="link-meta">iPhone &amp; iPad · Free</div>
-          </div>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <a class="link" href="mailto:mindforgeappai@gmail.com?subject=Android%20waitlist&body=Please%20add%20me%20to%20the%20MindForge%20Android%20waitlist." style="margin-top: 12px;">
-          <div class="link-icon purple" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </div>
-          <div class="link-text">
-            <div class="link-title">Android: notify me</div>
-            <div class="link-meta">Email us to join the Android waitlist</div>
-          </div>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-
-      <div class="link-section">
-        <div class="section-label">Read the science</div>
-
-        <a class="link" href="https://mindforgeappai.github.io/mindforge-science/" target="_blank" rel="noopener">
-          <div class="link-icon amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </div>
-          <div class="link-text">
-            <div class="link-title">Research &amp; Citations</div>
-            <div class="link-meta">The studies behind each game</div>
-          </div>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-
-      <div class="link-section">
-        <div class="section-label">Connect</div>
-
-        <a class="link" href="https://www.linkedin.com/company/mindforge-ai-os/" target="_blank" rel="noopener">
-          <div class="link-icon teal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-          </div>
-          <div class="link-text">
-            <div class="link-title">LinkedIn</div>
-            <div class="link-meta">Behind the build &amp; cognitive science</div>
-          </div>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
 
         <!--
           TODO (May 2 2026): Re-enable Instagram link once Ian confirms the official handle.
@@ -328,41 +174,39 @@
           <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         -->
+
+        <h2 class="eyebrow section-label">Support &amp; legal</h2>
+        <div class="group">
+          <a class="row a-purple" href="https://mindforgeappai.github.io/mindforge-support/" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div>
+              <div class="row-title">Support &amp; FAQ</div>
+              <div class="row-meta">Help, contact, common questions</div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="row a-amber" href="https://mindforgeappai.github.io/mindforge-privacy/" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <div class="row-title">Privacy policy</div>
+              <div class="row-meta">What we track &amp; what we don&#39;t</div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built by two friends. <a class="text-link" href="mailto:mindforgeappai@gmail.com">mindforgeappai@gmail.com</a><br />&copy; 2026 MindForge AI</p>
+      <div class="footer-links">
+        <a href="https://mindforgeappai.github.io/mindforge-science/">Research</a>
+        <a href="https://mindforgeappai.github.io/mindforge-support/">Support</a>
+        <a href="https://mindforgeappai.github.io/mindforge-privacy/">Privacy</a>
       </div>
-
-      <div class="link-section">
-        <div class="section-label">Support &amp; legal</div>
-
-        <a class="link" href="https://mindforgeappai.github.io/mindforge-support/" target="_blank" rel="noopener">
-          <div class="link-icon purple" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <div class="link-text">
-            <div class="link-title">Support &amp; FAQ</div>
-            <div class="link-meta">Help, contact, common questions</div>
-          </div>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <a class="link" href="https://mindforgeappai.github.io/mindforge-privacy/" target="_blank" rel="noopener" style="margin-top: 12px;">
-          <div class="link-icon amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="link-text">
-            <div class="link-title">Privacy Policy</div>
-            <div class="link-meta">What we track &amp; what we don't</div>
-          </div>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-
-    </nav>
-
-    <footer>
-      <p>Built by two friends. <a href="mailto:mindforgeappai@gmail.com">mindforgeappai@gmail.com</a></p>
-      <p style="margin-top: 8px; opacity: 0.6;">&copy; 2026 MindForge AI</p>
-    </footer>
-
-  </div>
+    </div>
+  </footer>
 </body>
 </html>
